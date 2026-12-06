@@ -16,7 +16,6 @@ export default function BudgetBuilderPage() {
   }
 
   const [addModalShown, setAddModalShown] = useState(false);
-  const [linkModalShown, setLinkModalShown] = useState(false);
   const [categoryDropdownShown, setCategoryDropdownShown] = useState(false);
   const [notificationModalShown, setNotificationModalShown] = useState(false);
   const [viewModalShown, setViewModalShown] = useState(false);
@@ -227,32 +226,17 @@ export default function BudgetBuilderPage() {
     return Math.min(100, Math.round((currentExpenditure / budget.amount) * 100));
   }
 
-  const openLinkBudgetModal = () => {
-    setAddModalShown(false);
-
-    for (let category of spendingCategories) {
-      if (category.toLowerCase() === budgetingCategory.toLowerCase()) {
-        setSpendingCategory(category);
-        break;
-      }
-    }
-
-    setLinkModalShown(true);
-  }
-
   const openNotificationModal = () => {
-    setLinkModalShown(false);
+    setAddModalShown(false);
+    setCategoryDropdownShown(false);
     setNotificationModalShown(true);
   }
 
   const closeAddModal = () => {
     setAddModalShown(false);
+    setCategoryDropdownShown(false);
     setBudgetingCategory('');
     setAmount('');
-  }
-
-  const closeLinkModal = () => {
-    setLinkModalShown(false);
     setSpendingCategory('');
   }
 
@@ -265,7 +249,6 @@ export default function BudgetBuilderPage() {
   const closeAllModals = () => {
     // close modals and reset variables
     closeAddModal();
-    closeLinkModal();
     closeNotificationModal();
     setViewModalShown(false);
     setEditModalShown(false);
@@ -398,6 +381,28 @@ export default function BudgetBuilderPage() {
                 </Pressable>
               </View>
 
+              <Text style={styles.modalLabel}>Spending Category</Text>
+              <View style={styles.dropdown}>
+                <Pressable onPress={() => setCategoryDropdownShown(shown => !shown)}>
+                  <Text style={styles.input}>{spendingCategory || 'Select a category'} ▼</Text>
+                </Pressable>
+                {categoryDropdownShown &&
+                  <View>
+                    {spendingCategories.filter(category => !budgets.some(budget => budget.spendingCategory === category)).map(category =>
+                      <Pressable key={category} onPress={() => {
+                        // autofill budget category name
+                        setSpendingCategory(category);
+                        setBudgetingCategory(category);
+                        setCategoryDropdownShown(false);
+                      }}>
+                        <Text style={styles.dropdownText}>{category}</Text>
+                      </Pressable>
+                      )
+                    }
+                  </View>
+                }
+              </View>
+
               <Text style={styles.modalLabel}>Category</Text>
               <TextInput
                 style={styles.input}
@@ -420,71 +425,6 @@ export default function BudgetBuilderPage() {
                 keyboardType="decimal-pad"
               />
               {isFormValid.amount ? <></> : <Text style={styles.errorText}>Please enter a valid amount.</Text>}
-
-              <View style={styles.submitPanel}>
-                <Pressable 
-                  style={styles.createBudgetButton}
-                  onPress={openLinkBudgetModal}
-                >
-                  <Text style={styles.createBudgetButtonText}>Next</Text>
-                </Pressable>
-              </View>
-            </View>
-          </Pressable>
-        </KeyboardAvoidingView>
-      </Modal>
-
-      {/* Link Spending Category Modal */}
-      <Modal
-        visible={linkModalShown}
-        transparent={true}
-        animationType="fade"
-        onRequestClose={() => setLinkModalShown(false)}
-      >
-        <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
-          <Pressable style={styles.modalOverlay} onPress={Keyboard.dismiss}>
-            <View style={styles.modalContent}>
-              <View style={styles.modalHeader}>
-                <Pressable
-                  onPress={() => {
-                    closeLinkModal();
-                    setAddModalShown(true);
-                  }}
-                  style={styles.backButton}
-                  hitSlop={10}
-                >
-                  <Text style={styles.closeButtonText}>{'<'}</Text>
-                </Pressable>
-                <Text style={styles.modalTitle2}>Link Spending Category</Text>
-
-                <Pressable
-                  onPress={closeLinkModal}
-                  style={styles.closeButton}
-                  hitSlop={10}
-                >
-                  <Text style={styles.closeButtonText}>x</Text>
-                </Pressable>
-              </View>
-
-              <Text style={styles.modalLabel}>Spending Category</Text>
-              <View style={styles.dropdown}>
-                <Pressable onPress={() => setCategoryDropdownShown(shown => !shown)}>
-                  <Text style={styles.input}>{spendingCategory || 'Select a category'} ▼</Text>
-                </Pressable>
-                {categoryDropdownShown &&
-                  <View>
-                    {spendingCategories.map(category =>
-                      <Pressable key={category} onPress={() => {
-                        setSpendingCategory(category);
-                        setCategoryDropdownShown(false);
-                      }}>
-                        <Text style={styles.dropdownText}>{category}</Text>
-                      </Pressable>
-                      )
-                    }
-                  </View>
-                }
-              </View>
 
               <View style={styles.submitPanel}>
                 <Pressable 
@@ -513,7 +453,7 @@ export default function BudgetBuilderPage() {
                 <Pressable
                   onPress={() => {
                     closeNotificationModal();
-                    setLinkModalShown(true);
+                    setAddModalShown(true);
                   }}
                   style={styles.backButton}
                   hitSlop={10}
