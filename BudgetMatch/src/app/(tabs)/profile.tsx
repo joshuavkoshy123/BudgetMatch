@@ -58,7 +58,7 @@ export default function Index() {
   return (
     <View style={styles.page}>
       <Pressable style={styles.helpButton} onPress={() => setHelpWidgetShown(true)}>
-        <Ionicons name="help-circle-outline" color="white" size={20} />
+        <Ionicons name="help-outline" color="white" size={20} />
       </Pressable>
       <Text style={styles.pageTitle}>Profile</Text>
       <View style={styles.form}>
@@ -100,7 +100,7 @@ export default function Index() {
                 </Pressable>
               </View>
               <View style={styles.helpWidgetPanel}>
-                <ScrollView style={styles.helpScrollPanel}>
+                <ScrollView style={styles.helpScrollPanel} contentContainerStyle={{gap: 15}}>
                   {taskInstructions.map(instruction => (
                     <View key={instruction.taskName} style={styles.instruction}>
                       <Text style={styles.taskName}>{instruction.taskName}</Text>
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     marginBottom: 30
   },
   helpButton: {
-    backgroundColor: 'blue',
+    backgroundColor: '#038DFA',
     paddingVertical: 10,
     paddingHorizontal: 10,
     borderRadius: 30,
@@ -160,14 +160,13 @@ const styles = StyleSheet.create({
   helpScrollPanel: {
     flex: 1,
     backgroundColor: '#043574',
-    gap: 20,
     borderRadius: 10
   },
   taskName: {
     color: 'black',
-    fontWeight: 'bold',
     fontSize: 20,
-    fontFamily: 'IBMPlexSans_400Regular',
+    fontWeight: '600',
+    fontFamily: 'IBMPlexSans_600Bold',
     marginBottom: 10
   },
   taskInstructionMessage: {
