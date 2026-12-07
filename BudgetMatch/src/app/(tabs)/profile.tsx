@@ -82,7 +82,11 @@ export default function Index() {
         onRequestClose={() => setHelpWidgetShown(false)}
       >
         <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
-          <Pressable style={styles.modalOverlay} onPress={Keyboard.dismiss}>
+          <View style={styles.modalOverlay}>
+            <Pressable
+              style={StyleSheet.absoluteFill}
+              onPress={Keyboard.dismiss}
+            />
             <View style={styles.modalContent}>
               <View style={styles.modalHeader}>
                 <Text style={styles.modalTitle1}>Help</Text>
@@ -97,16 +101,16 @@ export default function Index() {
               </View>
               <View style={styles.helpWidgetPanel}>
                 <ScrollView style={styles.helpScrollPanel}>
-                {taskInstructions.map(instruction => (
-                  <View key={`${instruction.taskName}`} style={styles.instruction}>
+                  {taskInstructions.map(instruction => (
+                    <View key={instruction.taskName} style={styles.instruction}>
                       <Text style={styles.taskName}>{instruction.taskName}</Text>
                       <Text style={styles.taskInstructionMessage}>{instruction.instructions}</Text>
-                  </View>
-                ))}
-              </ScrollView>
+                    </View>
+                  ))}
+                </ScrollView>
               </View>
             </View>
-          </Pressable>
+          </View>
         </KeyboardAvoidingView>
       </Modal>
     </View>
@@ -139,7 +143,6 @@ const styles = StyleSheet.create({
     left: 50
   },
   instruction: {
-    height: '100%',
     borderColor: 'black',
     borderWidth: 3,
     borderRadius: 10,
@@ -155,8 +158,9 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   helpScrollPanel: {
-    height: 450,
+    flex: 1,
     backgroundColor: '#043574',
+    gap: 20,
     borderRadius: 10
   },
   taskName: {
