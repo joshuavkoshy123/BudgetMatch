@@ -50,7 +50,7 @@ export default function ExpenseTrackerPage() {
 
   // Next 5 Months
   const monthOptions: string[] = [];
-  for (let month = 12; month >= 0; month--) {
+  for (let month = 0; month <= 12; month++) {
     monthOptions.push(getMonthDate(month));
   }
 
