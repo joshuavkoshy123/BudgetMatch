@@ -414,6 +414,16 @@ export default function ExpenseTrackerPage() {
               ))}
             </Svg>
           )}
+
+          {/* line chart legend */}
+          <View style={styles.lineChartLegend}>
+            {chartCategories.map(chartCategory => (
+              <View key={chartCategory} style={styles.lineChartLegendItem}>
+                <View style={[styles.categoryDot, { backgroundColor: getCategoryColor(chartCategory) }]} />
+                <Text style={styles.lineChartLegendText}>{chartCategory}</Text>
+              </View>
+            ))}
+          </View>
         </View>
 
         <View style={styles.expensesPanel}>
@@ -688,12 +698,12 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   categoryTrendUp: {
-    color: '#2ECC71',
+    color: '#E74C3C',
     fontSize: 18,
     fontWeight: 'bold',
   },
   categoryTrendDown: {
-    color: '#E74C3C',
+    color: '#2ECC71',
     fontSize: 18,
     fontWeight: 'bold',
   },
@@ -719,6 +729,22 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontFamily: 'IBMPlexSans_700Bold',
     marginBottom: 8,
+  },
+  lineChartLegend: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 12,
+    marginBottom: 8,
+  },
+  lineChartLegendItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  lineChartLegendText: {
+    color: '#25292e',
+    fontSize: 13,
   },
   expensesPanel: {
     width: '90%',
