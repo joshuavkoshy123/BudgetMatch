@@ -42,7 +42,8 @@ const styles = StyleSheet.create({
   page: {
     flex: 1,
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
+    backgroundColor: '#25292e'
   },
   pageTitle: {
     width: "80%",
@@ -51,7 +52,8 @@ const styles = StyleSheet.create({
     fontSize: 30,
     fontWeight: 'bold',
     fontFamily: 'IBMPlexSans_700Bold',
-    marginBottom: 30
+    marginBottom: 30,
+    color: 'white'
   },
   image: {
     width: "30%",
@@ -63,13 +65,15 @@ const styles = StyleSheet.create({
     gap: 16
   },
   formLabel: {
-    fontSize: 16
+    fontSize: 16,
+    color: 'white'
   },
   formField: {
     padding: 12,
     borderWidth: 1,
     borderRadius: 8,
     fontSize: 16,
+    backgroundColor: 'white'
   },
   errorText: {
     textAlign: "center",
