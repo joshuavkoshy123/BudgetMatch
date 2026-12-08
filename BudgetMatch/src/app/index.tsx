@@ -57,7 +57,8 @@ const styles = StyleSheet.create({
   page: {
     flex: 1,
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
+    backgroundColor: '#25292e'
   },
   pageTitle: {
     width: "80%",
@@ -65,20 +66,23 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 30,
     fontWeight: 'bold',
-    fontFamily: 'IBMPlexSans_700Bold'
+    fontFamily: 'IBMPlexSans_700Bold',
+    color: 'white'
   },
   form: {
     width: "80%",
     gap: 16
   },
   formLabel: {
-    fontSize: 16
+    fontSize: 16,
+    color: 'white'
   },
   formField: {
     padding: 12,
     borderWidth: 1,
     borderRadius: 8,
     fontSize: 16,
+    backgroundColor: 'white'
   },
   errorText: {
     textAlign: "center",
@@ -92,7 +96,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 10,
     color: 'white',
-    backgroundColor: 'red',
+    backgroundColor: '#043574',
     paddingVertical: 12,
     paddingHorizontal: 12,
     borderRadius: 8,
