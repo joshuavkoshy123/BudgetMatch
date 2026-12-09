@@ -1,8 +1,7 @@
-import { Text, View, StyleSheet, ScrollView, ActivityIndicator, Modal, Pressable, TextInput, Keyboard, KeyboardAvoidingView, Alert, NativeSyntheticEvent, NativeScrollEvent, TouchableOpacity } from 'react-native';
+import { Text, View, StyleSheet, ScrollView, ActivityIndicator, Modal, Pressable, TextInput, Keyboard, KeyboardAvoidingView } from 'react-native';
 import { router } from 'expo-router';
 import { useFonts, IBMPlexSans_400Regular, IBMPlexSans_700Bold } from '@expo-google-fonts/ibm-plex-sans';
 
-import DataManager from "@/data-manager";
 import { useState } from "react";
 import { Ionicons } from '@expo/vector-icons';
 
@@ -14,33 +13,37 @@ export default function Index() {
     IBMPlexSans_700Bold,
   });
 
-  const taskInstructions = [{taskName: "Create a goal", instructions: 
-    "1. Login in to the application." + 
-    "\n2. Go to the savings planner page." +
-    "\n3. Click on the 'Create a Goal' button." +
-    "\n4. Input the details of the goal." +
-    "\n5. Click on the 'Create' button to save the goal." +
-    "\n6. Verify that the new goal has been created."},
-    {taskName: "Lower budget of a declining spending category", instructions:
-    "1. Login in to the application." +
-    "\n2. click on the 'Expenses' tab." +
-    "\n3. Select the current month from the month dropdown." +
-    "\n4. Identify a spending category whose amount has been decreasing over the past few months." +
-    "\n5. Click on the 'Budgets' tab." +
-    "\n6. Edit the budget corresponding to the identified spending category." +
-    "\n7. Verify the budget has been updated."},
-    {taskName: "Identify a spending category without a matching budget, create a budget for it, and set a threshold notification for it", instructions:
-    "1. Login in to the application." +
-    "\n2. Go to the 'Expense' tab." +
-    "\n3. Select the current month from the month dropdown." +
-    "\n4. In the 'Spending breakdown' subsection, identify a spending category with a 'Not budgeted' label." +
-    "\n5. Note the name and total expenditure for the identified category." +
-    "\n6. Click on the 'Budgets' tab." + 
-    "\n7. Click 'Create a Budget' and create a new budget with the same name and a higher amount than the identified category's." +
-    "\n8. Select the identified spending category from the dropdown in the 'Link Spending Category' pop-up." +
-    "\n9. Click 'Yes' in the 'Set Notification' pop-up, and set an amount for the threshold notification." +
-    "\n10. Verify the new budget was created."
-  }]
+  const taskInstructions = [
+    {
+      taskName: "Create a new savings goal.",
+      instructions: "1. Click on the 'Savings' tab." +
+        "\n2. Click on the 'Create a Goal' button, and follow the steps to create a new savings goal." +
+        "\n3. Verify the new savings goal was created."
+    },
+    {
+      taskName: "Lower the budget of an expense category with a declining trend.",
+      instructions: "1. Click on the 'Expenses' tab." +
+        "\n2. Select the current month from the month dropdown." +
+        "\n3. Identify an expense category whose expenditure has been decreasing over the past few months." +
+        "\n4. Click on the 'Budgets' tab." +
+        "\n5. Click on the budget corresponding to the expense category identified in step 3." +
+        "\n5. Click on the 'Amount' field, and set the value to a number lower than the current month's expenditure for the expense category identified in step 3." +
+        "\n6. Click on the 'Save' button, and verify the budget was updated."
+    },
+    {
+      taskName: "Identify an expense category without a matching budget, and create a budget with a notification threshold for it.",
+      instructions: "1. Click on the 'Expenses' tab." +
+        "\n2. Select the current month from the month dropdown." +
+        "\n3. In the 'Expense Breakdown' subsection, identify an expense category with a 'Not budgeted' label." +
+        "\n4. Click on the 'Budgets' tab." + 
+        "\n5. Click on the 'Create a Budget' button." +
+        "\n6. Click on the 'Expense Category' field, and select the expense category identified in step 3 from the dropdown." +
+        "\n7. Click on the 'Amount' field, and enter a value no less than the current month's expenditure for the expense category identified in step 3." +
+        "\n8. Click on the 'Next' button." +
+        "\n9. Click on the 'Yes' button, and enter a value between 1 and 100 for the 'Threshold' field." +
+        "\n10. Click on the 'Create' button, and verify the new budget was created."
+    }
+  ]
 
   if (!fontsLoaded) {
     return <ActivityIndicator size="large" />;
@@ -126,20 +129,20 @@ const styles = StyleSheet.create({
   },
   pageTitle: {
     width: "80%",
-    padding: 20,
+    paddingBottom: 40,
     textAlign: "center",
     fontSize: 30,
     fontWeight: 'bold',
     fontFamily: 'IBMPlexSans_700Bold',
-    marginBottom: 30,
     color: 'white'
   },
   helpButton: {
-    backgroundColor: '#038DFA',
+    backgroundColor: '#043574',
     paddingVertical: 10,
     paddingHorizontal: 10,
     borderRadius: 30,
-    borderColor: 'black',
+    borderWidth: 2,
+    borderColor: 'white',
     position: 'absolute',
     top: 50,
     left: 50
@@ -161,7 +164,6 @@ const styles = StyleSheet.create({
   },
   helpScrollPanel: {
     flex: 1,
-    backgroundColor: '#043574',
     borderRadius: 10
   },
   taskName: {
@@ -251,9 +253,11 @@ const styles = StyleSheet.create({
     width: "30%",
     alignSelf: "center",
     alignItems: "center",
-    marginTop: 10,
+    marginTop: 30,
     color: 'white',
-    backgroundColor: 'red',
+    backgroundColor: '#043574',
+    borderWidth: 2,
+    borderColor: 'white',
     paddingVertical: 12,
     paddingHorizontal: 12,
     borderRadius: 8,

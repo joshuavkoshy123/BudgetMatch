@@ -3,6 +3,55 @@
         "description": "Netflix subscription",
         "amount": 12.99,
         "category": "Entertainment",
+        "timestamp": "2026-12-01T10:00:00Z"
+    },
+    {
+        "description": "Hulu subscription",
+        "amount": 9.99,
+        "category": "Entertainment",
+        "timestamp": "2026-12-08T11:00:00Z"
+    },
+    {
+        "description": "Spotify subscription",
+        "amount": 6.99,
+        "category": "Entertainment",
+        "timestamp": "2026-12-05T19:00:00Z"
+    },
+    {
+        "description": "Video game purchase",
+        "amount": 79.99,
+        "category": "Entertainment",
+        "timestamp": "2026-12-04T17:30:00Z"
+    },
+    {
+        "description": "Planet Fitness subscription",
+        "amount": 14.99,
+        "category": "Fitness",
+        "timestamp": "2026-12-03T09:00:00Z"
+    },
+    {
+        "description": "Kroger purchase",
+        "amount": 35.97,
+        "category": "Groceries",
+        "timestamp": "2026-12-09T11:00:00Z"
+    },
+    {
+        "description": "H-E-B purchase",
+        "amount": 43.92,
+        "category": "Groceries",
+        "timestamp": "2026-12-02T18:00:00Z"
+    },
+    {
+        "description": "Walmart purchase",
+        "amount": 14.98,
+        "category": "Groceries",
+        "timestamp": "2026-12-06T15:00:00Z"
+    },
+    
+    {
+        "description": "Netflix subscription",
+        "amount": 12.99,
+        "category": "Entertainment",
         "timestamp": "2026-11-01T10:00:00Z"
     },
     {

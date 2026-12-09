@@ -50,7 +50,7 @@ export default function ExpenseTrackerPage() {
 
   // Next 5 Months
   const monthOptions: string[] = [];
-  for (let month = 0; month <= 12; month++) {
+  for (let month = 12; month >= 0; month--) {
     monthOptions.push(getMonthDate(month));
   }
 
@@ -93,7 +93,7 @@ export default function ExpenseTrackerPage() {
     setAllExpenses([...(DataManager.expenses)]);
   }, []);
 
-  // colors for each spending category
+  // colors for each expense category
   const [categoryColors, setCategoryColors] = useState<Record<string, string>>({
     Housing: '#4E79A7',
     Groceries: '#F28E2B',
@@ -112,7 +112,7 @@ export default function ExpenseTrackerPage() {
     return <ActivityIndicator size="large" />;
   }
 
-  // get the color for a spending category
+  // get the color for a expense category
   const getCategoryColor = (expenseCategory: string) => {
     if (categoryColors[expenseCategory]) {
       return categoryColors[expenseCategory];
@@ -130,6 +130,7 @@ export default function ExpenseTrackerPage() {
   }
 
   const editCategory = () => {
+    setIsCategoryValid(true);
     if (category.length === 0) {
       setIsCategoryValid(false);
       return;
@@ -143,34 +144,34 @@ export default function ExpenseTrackerPage() {
     setEditModalShown(false);
   }
 
-  // calculate total spent and spending by category
+  // calculate total expenditure by category
   let totalSpent = 0;
-  const spendingByCategory: CategoryTotal[] = [];
+  const expensesByCategory: CategoryTotal[] = [];
 
   for (let i = 0; i < expenses.length; i++){
     totalSpent += expenses[i].amount;
 
     let found = false;
-    for (let j = 0; j < spendingByCategory.length; j++){
-      if (spendingByCategory[j].category === expenses[i].category) {
-        spendingByCategory[j].total += expenses[i].amount;
+    for (let j = 0; j < expensesByCategory.length; j++){
+      if (expensesByCategory[j].category === expenses[i].category) {
+        expensesByCategory[j].total += expenses[i].amount;
         found = true;
       }
     }
 
     if (!found) {
-      spendingByCategory.push({category: expenses[i].category, total: expenses[i].amount});
+      expensesByCategory.push({category: expenses[i].category, total: expenses[i].amount});
     }
   }
 
-  spendingByCategory.sort((category1, category2) => (category2.total - category1.total))
+  expensesByCategory.sort((category1, category2) => (category2.total - category1.total))
 
   // build pie chart slices
   const pieSlices: PieSlice[] = [];
   let startAngle = -Math.PI / 2;
 
-  for (let i = 0; i < spendingByCategory.length; i++){
-    const angle = (spendingByCategory[i].total / totalSpent) * Math.PI * 2;
+  for (let i = 0; i < expensesByCategory.length; i++){
+    const angle = (expensesByCategory[i].total / totalSpent) * Math.PI * 2;
     const endAngle = startAngle + angle;
     const x1 = 100 + 88 * Math.cos(startAngle);
     const y1 = 100 + 88 * Math.sin(startAngle);
@@ -185,7 +186,7 @@ export default function ExpenseTrackerPage() {
       path = 'M 100 12 A 88 88 0 1 1 99.99 12 Z';
     }
 
-    pieSlices.push({category: spendingByCategory[i].category, path: path});
+    pieSlices.push({category: expensesByCategory[i].category, path: path});
     startAngle = endAngle;
   }
 
@@ -225,7 +226,7 @@ export default function ExpenseTrackerPage() {
     monthTotals.push(totals);
   }
 
-  // Calculate avg monthly spending change for each category
+  // Calculate average monthly expenditure change for each category
   const categoryTrends: Record<string, number> = {};
 
   for (let i = 0; i < chartCategories.length; i++) {
@@ -268,7 +269,7 @@ export default function ExpenseTrackerPage() {
         <Pressable style={styles.monthButton} onPress={() => setMonthMenuOpen(!monthMenuOpen)}>
           <Text style={styles.monthText}>{selectedMonth} ▼</Text>
         </Pressable>
-        {monthMenuOpen && monthOptions.map(month => (
+        {monthMenuOpen && monthOptions.reverse().map(month => (
           <Pressable
             key={month}
             style={styles.monthOption}
@@ -301,7 +302,7 @@ export default function ExpenseTrackerPage() {
         </View>
 
         <View style={styles.panel}>
-          <Text style={styles.panelTitle}>Spending Breakdown</Text>
+          <Text style={styles.panelTitle}>Expense Breakdown</Text>
 
           {totalSpent === 0 ? (
             <View style={styles.emptyChart}>
@@ -333,7 +334,7 @@ export default function ExpenseTrackerPage() {
               </View>
 
               <View style={styles.legend}>
-                {spendingByCategory.map(item => {
+                {expensesByCategory.map(item => {
                   const isBudgetSet: boolean = budgetingCategories.includes(item.category);
 
                   return <View key={item.category} style={styles.categoryRow}>
@@ -383,10 +384,10 @@ export default function ExpenseTrackerPage() {
         </View>
 
         <View style={styles.lineChartPanel}>
-          <Text style={styles.lineChartTitle}>Spending by Month</Text>
+          <Text style={styles.lineChartTitle}>Expenditure by Month</Text>
 
           {allExpenses.length === 0 ? (
-            <Text style={styles.emptyListText}>Add expenses to see your spending over time.</Text>
+            <Text style={styles.emptyListText}>Add expenses to see your expenditure over time.</Text>
           ) : (
             <Svg width="95%" height={200} viewBox="-10 0 315 200">
               {[0, 0.5, 1].map(fraction => (
@@ -680,11 +681,11 @@ const styles = StyleSheet.create({
     fontFamily: 'IBMPlexSans_400Regular',
   },
   categoryText1: {
-    color: 'green',
+    color: '#2ECC71',
     fontSize: 12,
   },
   categoryText2: {
-    color: 'red',
+    color: '#E74C3C',
     fontSize: 12,
   },
   categoryValues: {
@@ -698,12 +699,12 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   categoryTrendUp: {
-    color: '#E74C3C',
+    color: '#2ECC71',
     fontSize: 18,
     fontWeight: 'bold',
   },
   categoryTrendDown: {
-    color: '#2ECC71',
+    color: '#E74C3C',
     fontSize: 18,
     fontWeight: 'bold',
   },
@@ -751,6 +752,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 18,
+    marginBottom: 60
   },
   listHeader: {
     flexDirection: 'row',
