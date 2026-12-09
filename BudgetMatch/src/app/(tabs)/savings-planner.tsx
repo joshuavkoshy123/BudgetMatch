@@ -114,6 +114,8 @@ export default function SavingsPlannerPage() {
 
     setModalShown(false);
 
+    Alert.alert('Success', 'Goal created successfully');
+
     setGoal('');
     setAmount('');
     setContribution('');
@@ -180,6 +182,8 @@ export default function SavingsPlannerPage() {
 
     setGoals(updatedGoals);
     setEditModalShown(false);
+
+    Alert.alert('Success', 'Goal modified successfully');
 
     setGoal('');
     setAmount('');

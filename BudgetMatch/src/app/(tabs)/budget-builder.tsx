@@ -280,7 +280,7 @@ export default function BudgetBuilderPage() {
   return (
     <View style={styles.container}>
       <Pressable style={styles.notificationButton} onPress={() => setNotificationWidgetShown(true)}>
-        <Ionicons name="notifications-outline" color="black" size={20} />
+        <Ionicons name="notifications-outline" color="white" size={20} />
       </Pressable>
       <View style={styles.headingPanel}>
         <Text style={styles.headingText}>Budget Builder</Text>
@@ -392,7 +392,7 @@ export default function BudgetBuilderPage() {
                 </Pressable>
               </View>
 
-              <Text style={styles.modalLabel}>Spending Category</Text>
+              <Text style={styles.modalLabel}>Expense Category</Text>
               <View style={styles.dropdown}>
                 <Pressable onPress={() => setCategoryDropdownShown(shown => !shown)}>
                   <Text style={styles.input}>{spendingCategory || 'Select a category'} ▼</Text>
@@ -614,7 +614,7 @@ export default function BudgetBuilderPage() {
               />
               {isFormValid.amount ? <></> : <Text style={styles.errorText}>Please enter a valid amount.</Text>}
 
-              <Text style={styles.modalLabel}>Spending Category</Text>
+              <Text style={styles.modalLabel}>Expense Category</Text>
               <Pressable onPress={() => setCategoryDropdownShown(shown => !shown)}>
                 <Text style={styles.input}>{spendingCategory || 'Select a category'} ▼</Text>
               </Pressable>
@@ -859,11 +859,12 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   notificationButton: {
-    backgroundColor: 'white',
+    backgroundColor: '#043574',
     paddingVertical: 10,
     paddingHorizontal: 10,
     borderRadius: 30,
-    borderColor: 'black',
+    borderWidth: 2,
+    borderColor: 'white',
     position: 'absolute',
     top: 50,
     left: 50

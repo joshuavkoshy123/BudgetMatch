@@ -74,7 +74,7 @@ export default function ExpenseTrackerPage() {
   const [budgetingCategories, setBudgetingCategories] = useState<string[]>([]);
   useFocusEffect(
     useCallback(() => {
-      setBudgetingCategories(DataManager.budgets.map(budget => budget.budgetingCategory));
+      setBudgetingCategories(DataManager.budgets.map(budget => budget.spendingCategory));
     }, [])
   );
 
