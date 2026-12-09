@@ -12,7 +12,6 @@ import DataManager from '@/data-manager';
 export default function SavingsPlannerPage() {
   const [modalShown, setModalShown] = useState(false);
   const [editModalShown, setEditModalShown] = useState(false);
-  const [viewModalShown, setViewModalShown] = useState(false);
 
   // form values
   const [goal, setGoal] = useState('');
@@ -40,19 +39,16 @@ export default function SavingsPlannerPage() {
   };
 
   // store goals
+  const [currentGoal, setCurrentGoal] = useState<Goal>();
   const [goals, setGoals] = useState<Goal[]>([]);
   useFocusEffect(
     useCallback(() => {
-      if (!DataManager.pageLoadStates['savings-planner']) {
-        const existingGoals = DataManager.goals;
-        setGoals([...existingGoals]);
+      const existingGoals = DataManager.goals;
+      setGoals([...existingGoals]);
 
-        let totalContribution = 0;
-        existingGoals.forEach(existingGoal => (totalContribution += existingGoal.contribution));
-        setContributionRemaining(contributionRemaining - totalContribution);
-
-        DataManager.pageLoadStates['savings-planner'] = true;
-      }
+      let totalContribution = 0;
+      existingGoals.forEach(existingGoal => (totalContribution += existingGoal.contribution));
+      setContributionRemaining(contributionRemaining - totalContribution);
     }, [])
   );
 
@@ -191,11 +187,33 @@ export default function SavingsPlannerPage() {
     setPriority('');
   };
 
+  const deleteGoal = () => {
+    const updatedGoals = goals.filter(g => g.name !== goal);
+    DataManager.deleteGoal(goal);
+
+    const remaining = contributionRemaining + Number(contribution);
+    setContributionRemaining(remaining);
+    
+    setGoals(updatedGoals);
+    setEditModalShown(false);
+
+    setGoal('');
+    setAmount('');
+    setContribution('');
+    setPriority('');
+  }
+
+  const isGoalChanged = () => {
+    return (currentGoal?.name !== goal
+      || currentGoal.amount.toString() !== amount
+      || currentGoal.contribution.toString() !== contribution
+      || currentGoal.priority !== priority);
+  }
+
   const closeAllModals = () => {
     // close modals and reset variables
     setModalShown(false);
     setEditModalShown(false);
-    setViewModalShown(false);
     setGoal('');
     setAmount('');
     setContribution('');
@@ -207,23 +225,6 @@ export default function SavingsPlannerPage() {
       priority: true
     });
   };
-
-  const deleteGoal = () => {
-    const updatedGoals = goals.filter(g => g.name !== goal);
-    DataManager.deleteGoal(goal);
-
-    const remaining = contributionRemaining + Number(contribution);
-
-    setContributionRemaining(remaining);
-    
-    setGoals(updatedGoals);
-    setViewModalShown(false);
-
-    setGoal('');
-    setAmount('');
-    setContribution('');
-    setPriority('');
-  }
 
   // sort goals
   const sortedGoals: Goal[] = [];
@@ -277,6 +278,7 @@ export default function SavingsPlannerPage() {
                   setAmount(goal.amount.toString());
                   setContribution(goal.contribution.toString());
                   setPriority(goal.priority);
+                  setCurrentGoal({...goal});
                   setEditModalShown(true);
                 }}
               >
@@ -293,10 +295,12 @@ export default function SavingsPlannerPage() {
                 ]}
                 onPress={() => {
                   setGoal(goal.name);
+                  setOldGoal(goal.name);
                   setAmount(goal.amount.toString());
                   setContribution(goal.contribution.toString());
                   setPriority(goal.priority);
-                  setViewModalShown(true);
+                  setCurrentGoal({...goal});
+                  setEditModalShown(true);
                 }}
               >
                 <View style={styles.progressBar}>
@@ -349,8 +353,6 @@ export default function SavingsPlannerPage() {
                   <Text style={styles.closeButtonText}>x</Text>
                 </Pressable>
               </View>
-
-              <Text>Enter the details for your savings goal.</Text>
 
               <Text style={styles.modalLabel}>Goal</Text>
               <TextInput
@@ -440,7 +442,23 @@ export default function SavingsPlannerPage() {
         visible={editModalShown}
         transparent={true}
         animationType="fade"
-        onRequestClose={() => setEditModalShown(false)}
+        onRequestClose={() => {
+          if (isGoalChanged()) {
+            Alert.alert('Unsaved Changes', 'Save changes to goal?', [
+              {
+                text: 'Yes',
+                onPress: editGoal
+              },
+              {
+                text: 'No',
+                onPress: closeAllModals
+              }]
+            );
+          }
+          else {
+            closeAllModals();
+          }
+        }}
       >
         <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
           <Pressable style={styles.modalOverlay} onPress={Keyboard.dismiss}>
@@ -449,15 +467,29 @@ export default function SavingsPlannerPage() {
                 <Text style={styles.modalTitle}>Edit Goal</Text>
 
                 <Pressable
-                  onPress={closeAllModals}
+                  onPress={() => {
+                    if (isGoalChanged()) {
+                      Alert.alert('Unsaved Changes', 'Save changes to goal?', [
+                        {
+                          text: 'Yes',
+                          onPress: editGoal
+                        },
+                        {
+                          text: 'No',
+                          onPress: closeAllModals
+                        }]
+                      );
+                    }
+                    else {
+                      closeAllModals();
+                    }
+                  }}
                   style={styles.closeButton}
                   hitSlop={10}
                 >
                   <Text style={styles.closeButtonText}>x</Text>
                 </Pressable>
               </View>
-
-              <Text>Enter the details for your savings goal.</Text>
 
               <Text style={styles.modalLabel}>Goal</Text>
               <TextInput
@@ -534,90 +566,11 @@ export default function SavingsPlannerPage() {
                   <Text style={styles.createGoalButtonText}>Save</Text>
                 </Pressable>
               </View>
-            </View>
-          </Pressable>
-        </KeyboardAvoidingView>
-      </Modal>
-
-      {/* View Savings Goal Modal */}
-      <Modal
-        visible={viewModalShown}
-        transparent={true}
-        animationType="fade"
-        onRequestClose={() => setViewModalShown(false)}
-      >
-        <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
-          <Pressable style={styles.modalOverlay} onPress={Keyboard.dismiss}>
-            <View style={styles.modalContent}>
-              <View style={styles.modalHeader}>
-                <Text style={styles.modalTitle}>View Savings Goal</Text>
-
-                <Pressable
-                  onPress={closeAllModals}
-                  style={styles.closeButton}
-                  hitSlop={10}
-                >
-                  <Text style={styles.closeButtonText}>x</Text>
-                </Pressable>
-              </View>
-
-              <Text style={styles.modalLabel}>Goal</Text>
-              <TextInput
-                style={styles.input}
-                value={goal}
-                editable={false}
-              />
-
-              <Text style={styles.modalLabel}>Amount ($)</Text>
-              <TextInput
-                style={styles.input}
-                value={amount}
-                editable={false}
-              />
-
-              <Text style={styles.modalLabel}>Contribution (%)</Text>
-              <TextInput
-                style={styles.input}
-                value={contribution}
-                editable={false}
-              />
-
-              <Text style={styles.modalLabel}>Priority</Text>
-              <View style={styles.priorityPanel}>
-                <Pressable
-                  style={[
-                    styles.highButton,
-                    priority === 'High' && styles.highButtonFilled
-                  ]}
-                  disabled={true}
-                >
-                  <Text style={styles.modalLabel}>High</Text>
-                </Pressable>
-                <Pressable
-                  style={[
-                    styles.mediumButton,
-                    priority === 'Medium' && styles.mediumButtonFilled
-                  ]}
-                  disabled={true}
-                >
-                  <Text style={styles.modalLabel}>Medium</Text>
-                </Pressable>
-                <Pressable
-                  style={[
-                    styles.lowButton,
-                    priority === 'Low' && styles.lowButtonFilled
-                  ]}
-                  disabled={true}
-                >
-                  <Text style={styles.modalLabel}>Low</Text>
-                </Pressable>
-              </View>
-
               <View style={styles.submitPanel}>
                 <Pressable 
                   style={styles.deleteGoalButton}
                   onPress={() => {
-                    Alert.alert('Delete Budget', 'Are you sure you want to delete this budget?', [
+                    Alert.alert('Delete Goal', 'Are you sure you want to delete this goal?', [
                       {
                         text: 'Yes',
                         onPress: deleteGoal

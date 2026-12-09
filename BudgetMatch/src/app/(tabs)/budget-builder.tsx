@@ -18,7 +18,6 @@ export default function BudgetBuilderPage() {
   const [addModalShown, setAddModalShown] = useState(false);
   const [categoryDropdownShown, setCategoryDropdownShown] = useState(false);
   const [notificationModalShown, setNotificationModalShown] = useState(false);
-  const [viewModalShown, setViewModalShown] = useState(false);
   const [editModalShown, setEditModalShown] = useState(false);
 
   const [budgetingCategory, setBudgetingCategory] = useState('');
@@ -46,6 +45,7 @@ export default function BudgetBuilderPage() {
   };
 
   // store budgets and notifications 
+  const [currentBudget, setCurrentBudget] = useState<Budget>();
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   useEffect(() => {
@@ -60,10 +60,7 @@ export default function BudgetBuilderPage() {
   const [spendingCategories, setSpendingCategories] = useState<string[]>([]);
   useFocusEffect(
     useCallback(() => {
-      if (!DataManager.pageLoadStates['budget-builder']) {
-        setBudgets([...(DataManager.budgets)]);
-        DataManager.pageLoadStates['budget-builder'] = true;
-      }
+      setBudgets([...(DataManager.budgets)]);
 
       const categories: string[] = [];
       DataManager.expenses.forEach(expense => {
@@ -205,7 +202,7 @@ export default function BudgetBuilderPage() {
     DataManager.deleteBudget(budgetingCategory);
     
     setBudgets(updatedBudgets);
-    setViewModalShown(false);
+    setEditModalShown(false);
 
     setBudgetingCategory('');
     setAmount('');
@@ -228,6 +225,14 @@ export default function BudgetBuilderPage() {
     })
 
     return Math.min(100, Math.round((currentExpenditure / budget.amount) * 100));
+  }
+
+  const isBudgetChanged = () => {
+    return (currentBudget?.budgetingCategory !== budgetingCategory
+      || currentBudget.amount.toString() !== amount
+      || currentBudget.spendingCategory !== spendingCategory
+      || currentBudget.notification !== notification
+      || (currentBudget.notification === 'Yes' && currentBudget.notificationThreshold?.toString() !== notificationThreshold));
   }
 
   const openNotificationModal = () => {
@@ -254,7 +259,6 @@ export default function BudgetBuilderPage() {
     // close modals and reset variables
     closeAddModal();
     closeNotificationModal();
-    setViewModalShown(false);
     setEditModalShown(false);
     setNotificationWidgetShown(false);
     setIsFormValid({
@@ -316,6 +320,7 @@ export default function BudgetBuilderPage() {
                     if (budget.notification === 'Yes') {
                       setNotificationThreshold(`${budget.notificationThreshold}`);
                     }
+                    setCurrentBudget({...budget});
                     setEditModalShown(true);
                   }}
                 >
@@ -326,13 +331,15 @@ export default function BudgetBuilderPage() {
                   style={styles.task}
                   onPress={() => {
                     setBudgetingCategory(budget.budgetingCategory);
+                    setOldBudgetingCategory(budget.budgetingCategory);
                     setAmount(`${budget.amount}`);
                     setSpendingCategory(budget.spendingCategory);
                     setNotification(budget.notification);
                     if (budget.notification === 'Yes') {
                       setNotificationThreshold(`${budget.notificationThreshold}`);
                     }
-                    setViewModalShown(true);
+                    setCurrentBudget({...budget});
+                    setEditModalShown(true);
                   }}>
                   <View style={styles.progressBar}>
                     <CircularProgress
@@ -530,110 +537,28 @@ export default function BudgetBuilderPage() {
         </KeyboardAvoidingView>
       </Modal>
 
-      {/* View Budget Modal */}
-      <Modal
-        visible={viewModalShown}
-        transparent={true}
-        animationType="fade"
-        onRequestClose={() => setViewModalShown(false)}
-      >
-        <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
-          <Pressable style={styles.modalOverlay} onPress={Keyboard.dismiss}>
-            <View style={styles.modalContent}>
-              <View style={styles.modalHeader}>
-                <Text style={styles.modalTitle1}>View Budget</Text>
-
-                <Pressable
-                  onPress={closeAllModals}
-                  style={styles.closeButton}
-                  hitSlop={10}
-                >
-                  <Text style={styles.closeButtonText}>x</Text>
-                </Pressable>
-              </View>
-
-              <Text style={styles.modalLabel}>Budgeting Category</Text>
-              <TextInput
-                style={styles.input}
-                value={budgetingCategory}
-                editable={false}
-              />
-
-              <Text style={styles.modalLabel}>Amount ($)</Text>
-              <TextInput
-                style={styles.input}
-                value={amount}
-                editable={false}
-              />
-
-              <Text style={styles.modalLabel}>Spending Category</Text>
-              <TextInput
-                style={styles.input}
-                value={spendingCategory}
-                editable={false}
-              />
-
-              <Text style={styles.modalLabel}>Notification</Text>
-              <View style={styles.notificationPanel}>
-                <View
-                  style={[
-                    styles.yesButton,
-                    notification === 'Yes' && styles.yesButtonFilled
-                  ]}
-                >
-                  <Text style={styles.modalLabel}>Yes</Text>
-                </View>
-                <View
-                  style={[
-                    styles.noButton,
-                    notification === 'No' && styles.noButtonFilled
-                  ]}
-                >
-                  <Text style={styles.modalLabel}>No</Text>
-                </View>
-              </View>
-
-              {/* Only display threshold input field if user wants notifications */}
-              {notification === 'Yes' &&
-                <View>
-                  <Text style={styles.modalLabel}>Threshold (%)</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={notificationThreshold}
-                    editable={false}
-                  />
-                </View>
-              }
-
-              <View style={styles.submitPanel}>
-                <Pressable 
-                  style={styles.deleteBudgetButton}
-                  onPress={() => {
-                    Alert.alert('Delete Budget', 'Are you sure you want to delete this budget?', [
-                      {
-                        text: 'Yes',
-                        onPress: deleteBudget
-                      },
-                      {
-                        text: 'No'
-                      }
-                    ]);
-                  }}
-                >
-                  <Text style={styles.createBudgetButtonText}>Delete</Text>
-                </Pressable>
-              </View>
-            </View>
-          </Pressable>
-        </KeyboardAvoidingView>
-      </Modal>
-
       {/* Edit Budget Modal */}
       <Modal
         visible={editModalShown}
         transparent={true}
         animationType="fade"
-        onRequestClose={() => setEditModalShown(false)}
+        onRequestClose={() => {
+          if (isBudgetChanged()) {
+            Alert.alert('Unsaved Changes', 'Save changes to budget?', [
+              {
+                text: 'Yes',
+                onPress: editBudget
+              },
+              {
+                text: 'No',
+                onPress: closeAllModals
+              }]
+            );
+          }
+          else {
+            closeAllModals();
+          }
+        }}
       >
         <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
           <Pressable style={styles.modalOverlay} onPress={Keyboard.dismiss}>
@@ -642,7 +567,23 @@ export default function BudgetBuilderPage() {
                 <Text style={styles.modalTitle1}>Edit Budget</Text>
 
                 <Pressable
-                  onPress={closeAllModals}
+                  onPress={() => {
+                    if (isBudgetChanged()) {
+                      Alert.alert('Unsaved Changes', 'Save changes to budget?', [
+                        {
+                          text: 'Yes',
+                          onPress: editBudget
+                        },
+                        {
+                          text: 'No',
+                          onPress: closeAllModals
+                        }]
+                      );
+                    }
+                    else {
+                      closeAllModals();
+                    }
+                  }}
                   style={styles.closeButton}
                   hitSlop={10}
                 >
@@ -741,6 +682,24 @@ export default function BudgetBuilderPage() {
                   <Text style={styles.createBudgetButtonText}>Save</Text>
                 </Pressable>
               </View>
+              <View style={styles.submitPanel}>
+                <Pressable 
+                  style={styles.deleteBudgetButton}
+                  onPress={() => {
+                    Alert.alert('Delete Budget', 'Are you sure you want to delete this budget?', [
+                      {
+                        text: 'Yes',
+                        onPress: deleteBudget
+                      },
+                      {
+                        text: 'No'
+                      }
+                    ]);
+                  }}
+                >
+                  <Text style={styles.createBudgetButtonText}>Delete</Text>
+                </Pressable>
+              </View>
             </View>
           </Pressable>
         </KeyboardAvoidingView>
@@ -816,7 +775,6 @@ const styles = StyleSheet.create({
   },
   notificationWidgetPanel: {
     flexDirection: 'column',
-    gap: 20,
     width: '100%',
     height: 470,
     padding: 15,
@@ -921,7 +879,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 10,
-    marginBottom: 10
+    marginBottom: 15
   },
   notificationMessage: {
     width: '60%',
