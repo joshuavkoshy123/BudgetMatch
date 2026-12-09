@@ -97,6 +97,8 @@ const styles = StyleSheet.create({
     marginTop: 30,
     color: 'white',
     backgroundColor: '#043574',
+    borderWidth: 2,
+    borderColor: 'white',
     paddingVertical: 12,
     paddingHorizontal: 12,
     borderRadius: 8,
