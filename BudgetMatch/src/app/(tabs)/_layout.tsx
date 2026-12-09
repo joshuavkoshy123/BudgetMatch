@@ -1,5 +1,5 @@
 import { NativeTabs } from 'expo-router/native-tabs';
-import { Platform, Text } from 'react-native';
+import { Platform } from 'react-native';
 import { Tabs } from 'expo-router/js-tabs';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -43,7 +43,7 @@ export default function TabLayout() {
           sf={{ default: 'person', selected: 'person.fill' }}
         />
       </NativeTabs.Trigger>
-    </NativeTabs>:<Tabs
+    </NativeTabs> : <Tabs
       screenOptions={{
         tabBarActiveTintColor: 'black',
         tabBarInactiveTintColor: 'black',

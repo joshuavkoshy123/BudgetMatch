@@ -50,7 +50,7 @@ export default function ExpenseTrackerPage() {
 
   // Next 5 Months
   const monthOptions: string[] = [];
-  for (let month = 0; month <= 12; month++) {
+  for (let month = 12; month >= 0; month--) {
     monthOptions.push(getMonthDate(month));
   }
 
@@ -268,7 +268,7 @@ export default function ExpenseTrackerPage() {
         <Pressable style={styles.monthButton} onPress={() => setMonthMenuOpen(!monthMenuOpen)}>
           <Text style={styles.monthText}>{selectedMonth} ▼</Text>
         </Pressable>
-        {monthMenuOpen && monthOptions.map(month => (
+        {monthMenuOpen && monthOptions.reverse().map(month => (
           <Pressable
             key={month}
             style={styles.monthOption}
@@ -698,12 +698,12 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   categoryTrendUp: {
-    color: '#E74C3C',
+    color: '#2ECC71',
     fontSize: 18,
     fontWeight: 'bold',
   },
   categoryTrendDown: {
-    color: '#2ECC71',
+    color: '#E74C3C',
     fontSize: 18,
     fontWeight: 'bold',
   },

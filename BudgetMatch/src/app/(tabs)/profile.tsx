@@ -126,12 +126,11 @@ const styles = StyleSheet.create({
   },
   pageTitle: {
     width: "80%",
-    padding: 20,
+    paddingBottom: 40,
     textAlign: "center",
     fontSize: 30,
     fontWeight: 'bold',
     fontFamily: 'IBMPlexSans_700Bold',
-    marginBottom: 30,
     color: 'white'
   },
   helpButton: {
@@ -251,9 +250,9 @@ const styles = StyleSheet.create({
     width: "30%",
     alignSelf: "center",
     alignItems: "center",
-    marginTop: 10,
+    marginTop: 30,
     color: 'white',
-    backgroundColor: 'red',
+    backgroundColor: '#043574',
     paddingVertical: 12,
     paddingHorizontal: 12,
     borderRadius: 8,
