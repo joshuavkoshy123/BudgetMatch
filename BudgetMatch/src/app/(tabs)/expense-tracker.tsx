@@ -269,18 +269,22 @@ export default function ExpenseTrackerPage() {
         <Pressable style={styles.monthButton} onPress={() => setMonthMenuOpen(!monthMenuOpen)}>
           <Text style={styles.monthText}>{selectedMonth} ▼</Text>
         </Pressable>
-        {monthMenuOpen && monthOptions.reverse().map(month => (
-          <Pressable
-            key={month}
-            style={styles.monthOption}
-            onPress={() => {
-              setSelectedMonth(month);
-              setMonthMenuOpen(false);
-            }}
-          >
-            <Text>{month}</Text>
-          </Pressable>
-        ))}
+        {monthMenuOpen && (
+          <ScrollView style={styles.monthOptions} nestedScrollEnabled>
+            {[...monthOptions].reverse().map(month => (
+              <Pressable
+                key={month}
+                style={styles.monthOption}
+                onPress={() => {
+                  setSelectedMonth(month);
+                  setMonthMenuOpen(false);
+                }}
+              >
+                <Text>{month}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        )}
       </View>
 
       <ScrollView
@@ -539,7 +543,15 @@ const styles = StyleSheet.create({
     fontFamily: 'IBMPlexSans_700Bold',
   },
   monthDropdown: {
-    marginBottom: 16,
+    marginBottom: 16
+  },
+  monthOptions: {
+    height: 200,
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    right: 0,
+    zIndex: 2
   },
   monthButton: {
     backgroundColor: '#043574',

@@ -312,6 +312,7 @@ export default function SavingsPlannerPage() {
                     value={30}
                     initialValue={30}
                     showProgressValue={false}
+                    activeStrokeColor='#32CD32'
                     radius={30}/>
                   <View style={styles.progressBarOverlay}>
                     <Text>30%</Text>
@@ -717,7 +718,7 @@ const styles = StyleSheet.create({
   mediumPriorityTask: {
     marginTop: 15,
     height: 120,
-    borderColor: 'yellow',
+    borderColor: '#FEDE17',
     borderWidth: 3,
     borderRadius: 10,
     backgroundColor: 'white'
@@ -725,7 +726,7 @@ const styles = StyleSheet.create({
   lowPriorityTask: {
     marginTop: 15,
     height: 120,
-    borderColor: 'green',
+    borderColor: '#32CD32',
     borderWidth: 3,
     borderRadius: 10,
     backgroundColor: 'white'

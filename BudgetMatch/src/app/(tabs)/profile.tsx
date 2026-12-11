@@ -27,8 +27,8 @@ export default function Index() {
         "\n3. Identify an expense category whose expenditure has been decreasing over the past few months." +
         "\n4. Click on the 'Budgets' tab." +
         "\n5. Click on the budget corresponding to the expense category identified in step 3." +
-        "\n5. Click on the 'Amount' field, and set the value to a number lower than the current month's expenditure for the expense category identified in step 3." +
-        "\n6. Click on the 'Save' button, and verify the budget was updated."
+        "\n6. Click on the 'Amount' field, and set the value to a number lower than the current month's expenditure for the expense category identified in step 3." +
+        "\n7. Click on the 'Save' button, and verify the budget was updated."
     },
     {
       taskName: "Identify an expense category without a matching budget, and create a budget with a notification threshold for it.",

@@ -346,6 +346,7 @@ export default function BudgetBuilderPage() {
                       value={progress}
                       initialValue={progress}
                       showProgressValue={false}
+                      activeStrokeColor={(progress > 66) ? 'red' : ((progress > 33) ? '#FEDE17' : '#32CD32')}
                       radius={30}/>
                     <View style={styles.progressBarOverlay}>
                       <Text>{progress}%</Text>

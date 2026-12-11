@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Text, View, StyleSheet, TextInput, Pressable, ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native";
 import { router } from 'expo-router';
 import { useFonts, IBMPlexSans_400Regular, IBMPlexSans_700Bold } from '@expo-google-fonts/ibm-plex-sans';
+import { Ionicons } from '@expo/vector-icons';
 
 import DataManager from "@/data-manager";
 
@@ -12,6 +13,7 @@ export default function Index() {
   });
 
   const [isLoginValid, setIsLoginValid] = useState(true);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   const [fontsLoaded] = useFonts({
     IBMPlexSans_400Regular,
@@ -41,8 +43,23 @@ export default function Index() {
           <TextInput id="username" style={styles.formField}
             onChangeText={value => setForm({...form, username: value})} />
           <Text style={styles.formLabel}>Password</Text>
-          <TextInput id="password" style={styles.formField}
-            onChangeText={value => setForm({...form, password: value})} />
+          <View style={styles.passwordField}>
+            <TextInput
+              id="password"
+              style={[styles.formField, styles.passwordInput]}
+              secureTextEntry={!isPasswordVisible}
+              onChangeText={value => setForm({...form, password: value})}
+            />
+            <Pressable
+              style={styles.passwordButton}
+              onPress={() => setIsPasswordVisible(!isPasswordVisible)}
+              accessibilityRole="button"
+              accessibilityLabel={isPasswordVisible ? "Hide password" : "Show password"}
+              hitSlop={8}
+            >
+              <Ionicons name={isPasswordVisible ? "eye-off-outline" : "eye-outline"} size={22} color="#25292e" />
+            </Pressable>
+          </View>
           {isLoginValid ? <></> : <Text style={styles.errorText}>Invalid username or password. Please try again.</Text>}
           <Pressable style={styles.formButton} onPress={login}>
             <Text style={[styles.formLabel, styles.formButtonText]}>Log In</Text>
@@ -83,6 +100,19 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     fontSize: 16,
     backgroundColor: 'white'
+  },
+  passwordField: {
+    position: 'relative',
+  },
+  passwordInput: {
+    paddingRight: 44,
+  },
+  passwordButton: {
+    position: 'absolute',
+    right: 12,
+    top: 0,
+    bottom: 0,
+    justifyContent: 'center',
   },
   errorText: {
     textAlign: "center",
