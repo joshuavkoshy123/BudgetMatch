@@ -141,8 +141,6 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 10,
     borderRadius: 30,
-    borderWidth: 2,
-    borderColor: 'white',
     position: 'absolute',
     top: 50,
     left: 50
@@ -256,8 +254,6 @@ const styles = StyleSheet.create({
     marginTop: 30,
     color: 'white',
     backgroundColor: '#043574',
-    borderWidth: 2,
-    borderColor: 'white',
     paddingVertical: 12,
     paddingHorizontal: 12,
     borderRadius: 8,

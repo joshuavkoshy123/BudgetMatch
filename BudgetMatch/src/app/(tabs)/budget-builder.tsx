@@ -864,8 +864,6 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 10,
     borderRadius: 30,
-    borderWidth: 2,
-    borderColor: 'white',
     position: 'absolute',
     top: 50,
     left: 50
